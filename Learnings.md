@@ -11,10 +11,13 @@ _Given the rising need to analyze data in the industry, one must adapt his arsen
 ***
 
 ## Implementation & reflections
+_This project utilised postgres, docker (for installation), and pandas as well. The context is to webscrape from amazon on data engineering books. The setup of infrastructure is made easy thanks to docker and the TaskFlow API, what was hard was figuring out how to locate the correct elements with Beautifulsoup._
 
-* This project utilised postgres, docker (for installation), and pandas as well. The context is to webscrape from amazon on data engineering books. The setup of infrastructure is made easy thanks to docker and the TaskFlow API, what was hard was figuring out how to locate the correct elements with Beautifulsoup.
-* Airflow this round was used very simply, to handle 2 main tasks (extraction+transformation and loading).
-* This is my first project on it, in subsequent pushes I hope to further develop this and make the project more substantial (and of course my learnings).
+* The DAG comprises of 1 independent node creating the SQL schema and a subgraph comprising of the ETL pipeline itself (with 1 task group for organisation).
+* The ETL pipeline features the usual 3 types of data: raw from the extraction stage, standardisation from the standardisation stage, and lastly the enriched data from enrichment (TBD) with only the enriched data being stored in the database.
+
+![Screenshot 2025-01-10 at 10 17 23 PM](https://github.com/user-attachments/assets/3357f770-bda6-4fde-9df3-95d63f772137)
+
 
  
 
